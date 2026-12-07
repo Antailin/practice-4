@@ -302,6 +302,8 @@ public partial class MainWindow : Window
         UpdateFields();
         if (dialog.ShowDialog() != true) return;
         var chosen = (Choice)method.SelectedItem;
+        if (chosen.Value == "Delivery" && string.IsNullOrWhiteSpace(address.Text))
+    throw new UiError("Укажите адрес доставки.");
         var order = await api.Read<Order>(HttpMethod.Post, "orders", new
         {
             productId, quantity, method = chosen.Value,
