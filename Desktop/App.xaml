@@ -1,0 +1,37 @@
+<Application x:Class="MarketplaceDesktop.App"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ StartupUri="MainWindow.xaml">
+ <Application.Resources>
+  <SolidColorBrush x:Key="Ink" Color="#202D29"/>
+  <SolidColorBrush x:Key="Green" Color="#1B5E49"/>
+  <SolidColorBrush x:Key="Line" Color="#D8E2DB"/>
+  <Style TargetType="Window">
+   <Setter Property="FontFamily" Value="Segoe UI"/><Setter Property="FontSize" Value="14"/>
+   <Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="Background" Value="#F4F6F1"/>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Padding" Value="13,7"/><Setter Property="Margin" Value="0,0,8,6"/>
+   <Setter Property="MinHeight" Value="32"/><Setter Property="Background" Value="White"/>
+   <Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+  </Style>
+  <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="{StaticResource Green}"/><Setter Property="Foreground" Value="White"/>
+   <Setter Property="BorderBrush" Value="{StaticResource Green}"/><Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Padding" Value="7,4"/><Setter Property="MinHeight" Value="31"/>
+   <Setter Property="BorderBrush" Value="{StaticResource Line}"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style TargetType="ComboBox">
+   <Setter Property="Padding" Value="7,4"/><Setter Property="MinHeight" Value="31"/>
+  </Style>
+  <Style TargetType="DataGrid">
+   <Setter Property="AutoGenerateColumns" Value="False"/><Setter Property="SelectionMode" Value="Single"/>
+   <Setter Property="IsReadOnly" Value="True"/><Setter Property="CanUserAddRows" Value="False"/>
+   <Setter Property="RowHeight" Value="34"/><Setter Property="Background" Value="White"/>
+   <Setter Property="BorderBrush" Value="{StaticResource Line}"/><Setter Property="GridLinesVisibility" Value="Horizontal"/>
+   <Setter Property="HorizontalGridLinesBrush" Value="#EDF2EC"/><Setter Property="HeadersVisibility" Value="Column"/>
+  </Style>
+  <Style TargetType="TabItem"><Setter Property="Padding" Value="16,9"/></Style>
+ </Application.Resources>
+</Application>
