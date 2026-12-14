@@ -117,6 +117,10 @@ static class Shopping
     private static OrderView Checkout(Database db, int owner, CheckoutInput input) => db.Write(sql =>
     {
         if (input.Method is not ("Pickup" or "Delivery")) throw new ApiError(400, "Выберите способ получения.");
+        if (input.Method == "Delivery" && input.PickupId is not null)
+    throw new ApiError(400, "Для доставки по адресу не нужно выбирать пункт выдачи.");
+        if (input.Method == "Pickup" && !string.IsNullOrWhiteSpace(input.Address))
+    throw new ApiError(400, "Для самовывоза выберите пункт выдачи без адреса доставки.");
         List<Row> lines;
         bool fromCart = input.ProductId is null && input.Quantity is null;
         if (fromCart)
